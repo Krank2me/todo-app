@@ -1,0 +1,48 @@
+<div
+  class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200"
+>
+  <div class="flex items-center gap-2 text-sm text-gray-600">
+    <span class="font-medium">{{ activeCount() }}</span>
+    <span>{{ activeCount() === 1 ? 'item' : 'items' }} left</span>
+  </div>
+
+  <div class="flex items-center gap-2 bg-white rounded-lg p-1 shadow-sm">
+    <button
+      (click)="onFilterChange(TodoFilter.ALL)"
+      [class.bg-indigo-600]="currentFilter() === TodoFilter.ALL"
+      [class.text-white]="currentFilter() === TodoFilter.ALL"
+      [class.text-gray-600]="currentFilter() !== TodoFilter.ALL"
+      class="px-4 py-2 rounded-md font-medium transition-all duration-200 hover:bg-indigo-100"
+    >
+      All
+    </button>
+
+    <button
+      (click)="onFilterChange(TodoFilter.ACTIVE)"
+      [class.bg-indigo-600]="currentFilter() === TodoFilter.ACTIVE"
+      [class.text-white]="currentFilter() === TodoFilter.ACTIVE"
+      [class.text-gray-600]="currentFilter() !== TodoFilter.ACTIVE"
+      class="px-4 py-2 rounded-md font-medium transition-all duration-200 hover:bg-indigo-100"
+    >
+      Active
+    </button>
+
+    <button
+      (click)="onFilterChange(TodoFilter.COMPLETED)"
+      [class.bg-indigo-600]="currentFilter() === TodoFilter.COMPLETED"
+      [class.text-white]="currentFilter() === TodoFilter.COMPLETED"
+      [class.text-gray-600]="currentFilter() !== TodoFilter.COMPLETED"
+      class="px-4 py-2 rounded-md font-medium transition-all duration-200 hover:bg-indigo-100"
+    >
+      Completed
+    </button>
+  </div>
+
+  <button
+    (click)="onClearCompleted()"
+    [disabled]="completedCount() === 0"
+    class="text-sm text-gray-600 hover:text-red-600 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors duration-200 font-medium"
+  >
+    Clear completed
+  </button>
+</div>
